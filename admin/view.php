@@ -6,113 +6,153 @@ function xuanmedia_btnc_options_page_html() {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
     }
+    
     if ( isset( $_GET['settings-updated'] ) ) {
         add_settings_error( 'xuanmedia_btnc_messages', 'xuanmedia_btnc_message', __( 'Settings Saved', 'xuanmedia-btnc' ), 'updated' );
     }
+    
     settings_errors( 'xuanmedia_btnc_messages' );
     ?>
-        <div class="wrap">
-            <h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-            <div style="padding-bottom: 20px;">
-                <strong>Xuân Media</strong> tự hào là đối tác đáng tin cậy trong lĩnh vực marketing, chuyên cung cấp các giải pháp toàn diện như SEO tổng thể, dịch vụ phòng marketing thuê ngoài, và tư vấn xây dựng kênh social (Fanpage, TikTok).
-             <br/>
-                Với sứ mệnh tối đa hóa doanh thu và xây dựng thương hiệu bền vững cho khách hàng, chúng tôi cam kết mang lại hiệu quả vượt mong đợi qua đội ngũ chuyên gia giàu kinh nghiệm, quy trình bài bản và minh bạch.
-            <br/>
-                Thành công của Xuân Media được minh chứng qua việc triển khai hơn 50+ dự án SEO giúp khách hàng tăng trưởng doanh thu từ 30%-50% chỉ trong 6 tháng, xây dựng kênh TikTok đạt hàng ngàn lượt theo dõi và quản lý Fanpage với hàng triệu tương tác mỗi tháng. Hãy để Xuân Media đồng hành cùng bạn trên hành trình bứt phá doanh số và nâng tầm thương hiệu! <br>
-            </div>
-            <div style="padding-bottom: 20px;">
-                Website: 
-                <strong style="font-size: 16px">
-                    <a href="https://xuan.media">Xuân Media</a>
-                </strong>
-            </div>
-            <form action="options.php" method="post">
-                <table>
-                    <tbody>
-                        <tr style="padding-bottom: 20px;">
-                            <td>
-                                <strong>
-                                    Link Zalo
-                                </strong>
-                            </td>
-                            <td>
-                                <input type="text" name="xuanmedia_btnc_options[xuanmedia_btnc_zalo]" value="<?php echo str_replace('"', '&quot;', $options['xuanmedia_btnc_zalo']); ?>" style="width: 450px;" placeholder="https://zalo.me/...">
-                                <?php   
-                                    if( !isset( $options['xuanmedia_btnc_zalo_mobile'] ) ) $options['xuanmedia_btnc_zalo_mobile'] = '';
-                                    $html = 'Mobile <input type="checkbox" name="xuanmedia_btnc_options[xuanmedia_btnc_zalo_mobile]" value="mobile"' . checked( 'mobile', $options['xuanmedia_btnc_zalo_mobile'], false ) . '/>';
-                                    echo $html;
-                                ?>
-                                <?php   
-                                    if( !isset( $options['xuanmedia_btnc_zalo_desktop'] ) ) $options['xuanmedia_btnc_zalo_desktop'] = '';
-                                    $html = 'Desktop <input type="checkbox" name="xuanmedia_btnc_options[xuanmedia_btnc_zalo_desktop]" value="desktop"' . checked( 'desktop', $options['xuanmedia_btnc_zalo_desktop'], false ) . '/>';
-                                    echo $html;
-                                ?>
-                            </td>
-                        </tr>
-                        <tr style="padding-bottom: 20px;">
-                            <td>
-                                <strong>
-                                    Link Messenger
-                                </strong>
-                            </td>
-                            <td>
-                                <input type="text" name="xuanmedia_btnc_options[xuanmedia_btnc_messenger]" value="<?php echo str_replace('"', '&quot;', $options['xuanmedia_btnc_messenger']); ?>" style="width: 450px;" placeholder="https://m.me/...">
-                                <?php   
-                                    if( !isset( $options['xuanmedia_btnc_messenger_mobile'] ) ) $options['xuanmedia_btnc_messenger_mobile'] = '';
-                                    $html = 'Mobile <input type="checkbox" name="xuanmedia_btnc_options[xuanmedia_btnc_messenger_mobile]" value="mobile"' . checked( 'mobile', $options['xuanmedia_btnc_messenger_mobile'], false ) . '/>';
-                                    echo $html;
-                                ?>
-                                <?php   
-                                    if( !isset( $options['xuanmedia_btnc_messenger_desktop'] ) ) $options['xuanmedia_btnc_messenger_desktop'] = '';
-                                    $html = 'Desktop <input type="checkbox" name="xuanmedia_btnc_options[xuanmedia_btnc_messenger_desktop]" value="desktop"' . checked( 'desktop', $options['xuanmedia_btnc_messenger_desktop'], false ) . '/>';
-                                    echo $html;
-                                ?>
-                            </td>
-                        </tr>
-                        <tr style="padding-bottom: 20px;">
-                            <td>
-                                <strong>
-                                    Số điện thoại
-                                </strong>
-                            </td>
-                            <td>
-                                <input type="text" name="xuanmedia_btnc_options[xuanmedia_btnc_telephone]" value="<?php echo str_replace('"', '&quot;', $options['xuanmedia_btnc_telephone']); ?>" style="width: 450px;" placeholder="0999999999">
-                                <?php   
-                                    if( !isset( $options['xuanmedia_btnc_telephone_mobile'] ) ) $options['xuanmedia_btnc_telephone_mobile'] = '';
-                                    $html = 'Mobile <input type="checkbox" name="xuanmedia_btnc_options[xuanmedia_btnc_telephone_mobile]" value="mobile"' . checked( 'mobile', $options['xuanmedia_btnc_telephone_mobile'], false ) . '/>';
-                                    echo $html;
-                                ?>
-                                <?php   
-                                    if( !isset( $options['xuanmedia_btnc_telephone_desktop'] ) ) $options['xuanmedia_btnc_telephone_desktop'] = '';
-                                    $html = 'Desktop <input type="checkbox" name="xuanmedia_btnc_options[xuanmedia_btnc_telephone_desktop]" value="desktop"' . checked( 'desktop', $options['xuanmedia_btnc_telephone_desktop'], false ) . '/>';
-                                    echo $html;
-                                ?>
-                            </td>
-                        </tr>
-                        <tr style="padding-bottom: 10px;">
-                            <td>
-                                <strong>
-                                    Đặt bên phải
-                                </strong>
-                            </td>
-                            <td>
-                                <?php   
-                                    if( !isset( $options['xuanmedia_btnc_position_right'] ) ) $options['xuanmedia_btnc_position_right'] = 0;
-                                    $html = '<input type="checkbox" name="xuanmedia_btnc_options[xuanmedia_btnc_position_right]" value="1"' . checked( 1, $options['xuanmedia_btnc_position_right'], false ) . '/>';
-                                    echo $html;
-                                ?>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <?php
-                    settings_fields( 'xuanmedia-btnc' );
-                    submit_button(__( 'Save Settings', 'xuanmedia-btnc' ));
-                ?>
-            </form>
-            <div>
-                <img src="<?php echo plugin_dir_url(XUANMEDIA_PLUGIN_BASENAME) . 'assets/images/xuanmedia.webp' ?>" alt="">
-            </div>
+    <div class="wrap">
+        <h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+        
+        <div class="xuanmedia-info-box" style="background: #f9f9f9; border-left: 4px solid #0073aa; padding: 20px; margin: 20px 0; border-radius: 4px;">
+            <h3 style="margin-top: 0; color: #0073aa;">About Xuân Media</h3>
+            <p style="margin-bottom: 15px; line-height: 1.6;">
+                <strong>Xuân Media</strong> is your trusted partner in digital marketing, specializing in comprehensive SEO solutions, outsourced marketing services, and social media channel development (Fanpage, TikTok).
+            </p>
+            <p style="margin-bottom: 15px; line-height: 1.6;">
+                Our mission is to maximize revenue and build sustainable brands for our clients, delivering exceptional results through our experienced team, systematic processes, and transparent approach.
+            </p>
+            <p style="margin-bottom: 0; line-height: 1.6;">
+                Xuân Media's success is proven through 50+ SEO projects helping clients achieve 30%-50% revenue growth in just 6 months, building TikTok channels with thousands of followers, and managing Fanpages with millions of monthly interactions.
+            </p>
         </div>
+        
+        <div class="xuanmedia-website-info" style="background: #e7f7ff; border: 1px solid #b3d9ff; padding: 15px; margin: 20px 0; border-radius: 4px;">
+            <strong style="font-size: 16px; color: #0066cc;">
+                Website: <a href="https://xuan.media" target="_blank" style="color: #0066cc;">Xuân Media</a>
+            </strong>
+        </div>
+        
+        <form action="options.php" method="post" class="xuanmedia-settings-form">
+            <table class="form-table" style="width: 100%; border-collapse: collapse;">
+                <tbody>
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 20px 0; width: 200px; vertical-align: top;">
+                            <strong style="font-size: 14px; color: #333;">Zalo Link</strong>
+                        </td>
+                        <td style="padding: 20px 0;">
+                            <input type="url" 
+                                   name="xuanmedia_btnc_options[xuanmedia_btnc_zalo]" 
+                                   value="<?php echo esc_attr( $options['xuanmedia_btnc_zalo'] ?? '' ); ?>" 
+                                   style="width: 450px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" 
+                                   placeholder="https://zalo.me/...">
+                            <div style="margin-top: 10px;">
+                                <label style="margin-right: 20px; font-weight: normal;">
+                                    <input type="checkbox" 
+                                           name="xuanmedia_btnc_options[xuanmedia_btnc_zalo_mobile]" 
+                                           value="mobile" 
+                                           <?php checked( 'mobile', $options['xuanmedia_btnc_zalo_mobile'] ?? '' ); ?>>
+                                    Mobile
+                                </label>
+                                <label style="font-weight: normal;">
+                                    <input type="checkbox" 
+                                           name="xuanmedia_btnc_options[xuanmedia_btnc_zalo_desktop]" 
+                                           value="desktop" 
+                                           <?php checked( 'desktop', $options['xuanmedia_btnc_zalo_desktop'] ?? '' ); ?>>
+                                    Desktop
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 20px 0; width: 200px; vertical-align: top;">
+                            <strong style="font-size: 14px; color: #333;">Messenger Link</strong>
+                        </td>
+                        <td style="padding: 20px 0;">
+                            <input type="url" 
+                                   name="xuanmedia_btnc_options[xuanmedia_btnc_messenger]" 
+                                   value="<?php echo esc_attr( $options['xuanmedia_btnc_messenger'] ?? '' ); ?>" 
+                                   style="width: 450px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" 
+                                   placeholder="https://m.me/...">
+                            <div style="margin-top: 10px;">
+                                <label style="margin-right: 20px; font-weight: normal;">
+                                    <input type="checkbox" 
+                                           name="xuanmedia_btnc_options[xuanmedia_btnc_messenger_mobile]" 
+                                           value="mobile" 
+                                           <?php checked( 'mobile', $options['xuanmedia_btnc_messenger_mobile'] ?? '' ); ?>>
+                                    Mobile
+                                </label>
+                                <label style="font-weight: normal;">
+                                    <input type="checkbox" 
+                                           name="xuanmedia_btnc_options[xuanmedia_btnc_messenger_desktop]" 
+                                           value="desktop" 
+                                           <?php checked( 'desktop', $options['xuanmedia_btnc_messenger_desktop'] ?? '' ); ?>>
+                                    Desktop
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 20px 0; width: 200px; vertical-align: top;">
+                            <strong style="font-size: 14px; color: #333;">Phone Number</strong>
+                        </td>
+                        <td style="padding: 20px 0;">
+                            <input type="tel" 
+                                   name="xuanmedia_btnc_options[xuanmedia_btnc_telephone]" 
+                                   value="<?php echo esc_attr( $options['xuanmedia_btnc_telephone'] ?? '' ); ?>" 
+                                   style="width: 450px; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" 
+                                   placeholder="0999999999">
+                            <div style="margin-top: 10px;">
+                                <label style="margin-right: 20px; font-weight: normal;">
+                                    <input type="checkbox" 
+                                           name="xuanmedia_btnc_options[xuanmedia_btnc_telephone_mobile]" 
+                                           value="mobile" 
+                                           <?php checked( 'mobile', $options['xuanmedia_btnc_telephone_mobile'] ?? '' ); ?>>
+                                    Mobile
+                                </label>
+                                <label style="font-weight: normal;">
+                                    <input type="checkbox" 
+                                           name="xuanmedia_btnc_options[xuanmedia_btnc_telephone_desktop]" 
+                                           value="desktop" 
+                                           <?php checked( 'desktop', $options['xuanmedia_btnc_telephone_desktop'] ?? '' ); ?>>
+                                    Desktop
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td style="padding: 20px 0; width: 200px; vertical-align: top;">
+                            <strong style="font-size: 14px; color: #333;">Position Right</strong>
+                        </td>
+                        <td style="padding: 20px 0;">
+                            <label style="font-weight: normal;">
+                                <input type="checkbox" 
+                                       name="xuanmedia_btnc_options[xuanmedia_btnc_position_right]" 
+                                       value="1" 
+                                       <?php checked( 1, $options['xuanmedia_btnc_position_right'] ?? 0 ); ?>>
+                                Place buttons on the right side of the screen
+                            </label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <?php
+                settings_fields( 'xuanmedia-btnc' );
+                submit_button( __( 'Save Settings', 'xuanmedia-btnc' ) );
+            ?>
+        </form>
+        
+        <div class="xuanmedia-logo" style="text-align: center; margin-top: 30px;">
+            <img src="<?php echo esc_url( plugin_dir_url(XUANMEDIA_BTNC_PLUGIN_BASENAME) . 'assets/images/xuanmedia.webp' ); ?>" 
+                 alt="Xuân Media Logo" 
+                 style="max-width: 300px; height: auto;">
+        </div>
+    </div>
     <?php
 }
